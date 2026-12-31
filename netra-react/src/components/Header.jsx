@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 
-function Header() {
+function Header({ alertCount = 0, onOpenDispatch }) {
   const [time, setTime] = useState("");
 
   useEffect(() => {
@@ -26,7 +26,10 @@ function Header() {
         <a href="#dashboard">Dashboard</a>
         <a href="#fleet">Fleet</a>
         <a href="#telemetry">Telemetry</a>
-        <a href="#alerts">Alerts</a>
+        <a href="#alerts">
+          Alerts
+          {alertCount > 0 && <span className="nav-badge">{alertCount}</span>}
+        </a>
       </nav>
 
       <div className="header-right">
@@ -35,9 +38,11 @@ function Header() {
         <strong id="clock">{time}</strong>
       </div>
 
-      <button id="dispatch-open">+ Dispatch Mission</button>
+      <button id="dispatch-open" type="button" onClick={onOpenDispatch}>
+        + Dispatch Mission
+      </button>
     </header>
-  )
+  );
 }
 
 export default Header
